@@ -745,3 +745,391 @@ body>.info-box h2 {
         padding: 20px;
     }
 }
+
+
+/* ---------- Theme toggle (no JavaScript) ---------- */
+
+body {
+    transition: background 0.3s, color 0.3s;
+}
+
+.theme-checkbox {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.theme-toggle {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    color: #fff;
+    background: transparent;
+    border: 2px solid #fff;
+    border-radius: 30px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle::after {
+    content: "Light";
+}
+
+.theme-toggle:hover {
+    background: #fff;
+    color: #000;
+}
+
+#theme-toggle:checked+.theme-toggle::after {
+    content: "Dark";
+}
+
+#theme-toggle:focus-visible+.theme-toggle {
+    outline: 2px solid #888;
+    outline-offset: 3px;
+}
+
+
+/* ---------- Light mode ---------- */
+
+html:has(#theme-toggle:checked) {
+    --bg: #f4f4f4;
+    --card: #ffffff;
+    --border: #d4d4d4;
+    --accent: #000000;
+    --accent-text: #ffffff;
+}
+
+html:has(#theme-toggle:checked) body {
+    color: #111;
+}
+
+html:has(#theme-toggle:checked) .navbar {
+    background: #fff;
+}
+
+html:has(#theme-toggle:checked) .logo {
+    color: #111;
+}
+
+html:has(#theme-toggle:checked) .navbar nav a,
+html:has(#theme-toggle:checked) .theme-toggle {
+    color: #111;
+    border-color: #111;
+}
+
+html:has(#theme-toggle:checked) .navbar nav a:hover,
+html:has(#theme-toggle:checked) .navbar nav a.active,
+html:has(#theme-toggle:checked) .theme-toggle:hover {
+    background: #111;
+    color: #fff;
+}
+
+html:has(#theme-toggle:checked) .desc,
+html:has(#theme-toggle:checked) .page-intro,
+html:has(#theme-toggle:checked) .job-mini p,
+html:has(#theme-toggle:checked) .faq-item p,
+html:has(#theme-toggle:checked) .thanks-message p,
+html:has(#theme-toggle:checked) .info-box ol,
+html:has(#theme-toggle:checked) .contact-info p {
+    color: #444;
+}
+
+html:has(#theme-toggle:checked) .stat p,
+html:has(#theme-toggle:checked) .site-footer,
+html:has(#theme-toggle:checked) .credits {
+    color: #555;
+}
+
+html:has(#theme-toggle:checked) .btn-fill {
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+html:has(#theme-toggle:checked) .btn-outline {
+    color: #111;
+}
+
+html:has(#theme-toggle:checked) .btn-outline:hover {
+    color: var(--accent-text);
+}
+
+html:has(#theme-toggle:checked) .job-mini:hover,
+html:has(#theme-toggle:checked) .faq-item:hover {
+    border-color: #111;
+    box-shadow: 0 0 22px rgba(0, 0, 0, 0.12);
+}
+
+html:has(#theme-toggle:checked) .faq-item {
+    border-left-color: #111;
+}
+
+html:has(#theme-toggle:checked) .thanks-message {
+    border-color: #111;
+    box-shadow: 0 0 22px rgba(0, 0, 0, 0.12);
+}
+
+html:has(#theme-toggle:checked) .contact-form input,
+html:has(#theme-toggle:checked) .contact-form textarea {
+    background: #fff;
+    color: #111;
+}
+
+html:has(#theme-toggle:checked) .contact-form input:focus,
+html:has(#theme-toggle:checked) .contact-form textarea:focus {
+    border-color: #111;
+}
+
+
+/* ---------- Light mode: readable text fixes ---------- */
+
+
+/* Safety net: paragraphs, list items and plain links in the main content */
+
+html:has(#theme-toggle:checked) main p,
+html:has(#theme-toggle:checked) main li {
+    color: #444;
+}
+
+html:has(#theme-toggle:checked) main a:not(.btn) {
+    color: #111;
+}
+
+
+/* Meet the Team */
+
+html:has(#theme-toggle:checked) .section-title,
+html:has(#theme-toggle:checked) .member h3 {
+    color: #111;
+}
+
+html:has(#theme-toggle:checked) .member p {
+    color: #444;
+}
+
+html:has(#theme-toggle:checked) .member .role {
+    color: #000;
+    font-weight: 600;
+}
+
+
+/* Acknowledgments */
+
+html:has(#theme-toggle:checked) .acknowledgments li {
+    color: #444;
+}
+
+html:has(#theme-toggle:checked) .acknowledgments a {
+    color: #111;
+    text-decoration: underline;
+}
+
+
+/* Link / button inside each job card (the empty pill) */
+
+html:has(#theme-toggle:checked) .job-mini a,
+html:has(#theme-toggle:checked) .job-mini button {
+    color: #111;
+    border-color: #111;
+}
+
+html:has(#theme-toggle:checked) .job-mini a:hover,
+html:has(#theme-toggle:checked) .job-mini button:hover {
+    background: #111;
+    color: #fff;
+}
+
+
+/* Force readable text on anything inside the cards (light mode) */
+
+html:has(#theme-toggle:checked) .job-mini *,
+html:has(#theme-toggle:checked) .member *,
+html:has(#theme-toggle:checked) .acknowledgments * {
+    color: #111;
+}
+
+
+/* ---------- Job search + go to job number ---------- */
+
+.job-tools {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    gap: 12px;
+    max-width: 900px;
+    margin: 0 auto 10px;
+    padding: 12px 0;
+    background: var(--bg);
+}
+
+.job-search,
+.job-jump {
+    padding: 14px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.job-search {
+    flex: 1;
+    min-width: 0;
+}
+
+.job-jump {
+    cursor: pointer;
+}
+
+.job-jump option {
+    background: var(--card);
+    color: inherit;
+}
+
+.job-search:focus,
+.job-jump:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.25);
+}
+
+.job-count,
+.no-results {
+    max-width: 900px;
+    margin: 0 auto 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.no-results {
+    font-size: 1.1rem;
+    padding: 30px 0;
+}
+
+
+/* Jobs that do not match the search */
+
+.job-mini.is-hidden {
+    display: none;
+}
+
+
+/* Leave room for the sticky search bar when jumping to a job */
+
+.job-mini {
+    scroll-margin-top: 90px;
+}
+
+
+/* Permanent numbers (set by jobs.js) so numbering stays correct while searching */
+
+.job-list.numbered .job-mini h2::before {
+    counter-increment: none;
+    content: attr(data-num) ". ";
+}
+
+
+/* Highlight the job you jumped to */
+
+.job-mini.flash {
+    animation: flash 1.5s ease-out;
+}
+
+@keyframes flash {
+    0% {
+        box-shadow: 0 0 0 5px var(--accent);
+    }
+    100% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+
+
+/* Light mode */
+
+html:has(#theme-toggle:checked) .job-count,
+html:has(#theme-toggle:checked) .no-results {
+    color: #555;
+}
+
+@media (max-width: 600px) {
+    .job-tools {
+        flex-direction: column;
+    }
+}
+
+
+/* ---------- Scrollbars + dropdown follow dark / light mode ---------- */
+
+html {
+    color-scheme: dark;
+    scrollbar-color: #ccc #111;
+    /* light thumb, dark track */
+}
+
+html:has(#theme-toggle:checked) {
+    color-scheme: light;
+    scrollbar-color: #000 #e5e5e5;
+    /* black thumb, light track */
+}
+
+.job-jump {
+    scrollbar-color: #ccc #111;
+}
+
+html:has(#theme-toggle:checked) .job-jump {
+    scrollbar-color: #000 #e5e5e5;
+}
+
+
+/* ---------- Job number dropdown: white bar (dark mode) / black bar (light mode) ---------- */
+
+
+/* Turn on the customizable dropdown (Chrome / Edge 135 or newer) */
+
+.job-jump,
+.job-jump::picker(select) {
+    appearance: base-select;
+}
+
+.job-jump::picker(select) {
+    max-height: 320px;
+    padding: 6px;
+    color: #fff;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: #fff #111;
+    /* white bar on a dark track */
+}
+
+.job-jump option {
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.job-jump option:hover,
+.job-jump option:checked {
+    background: #2a2a2a;
+}
+
+
+/* Light mode */
+
+html:has(#theme-toggle:checked) .job-jump::picker(select) {
+    color: #111;
+    scrollbar-color: #000 #e5e5e5;
+    /* black bar on a light track */
+}
+
+html:has(#theme-toggle:checked) .job-jump option:hover,
+html:has(#theme-toggle:checked) .job-jump option:checked {
+    background: #e5e5e5;
+}
