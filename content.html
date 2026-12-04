@@ -8,6 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="jobs.js" defer></script>
+    <script src="project.js" defer></script>
+
 </head>
 
 <body>
@@ -18,11 +21,21 @@
             <a href="index.html">HOME</a>
             <a href="content.html" class="active">OPPORTUNITIES</a>
             <a href="contact.html">CONTACT</a>
+            <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+            <label for="theme-toggle" class="theme-toggle"></label>
         </nav>
     </header>
 
     <main class="page">
 
+        <div class="job-tools">
+            <input type="search" id="job-search" class="job-search" placeholder="Search jobs, e.g. QA, cloud, SQL..." aria-label="Search jobs" autocomplete="off">
+            <select id="job-jump" class="job-jump" aria-label="Jump to job number">
+        <option value="">Job Number</option>
+    </select>
+        </div>
+        <p id="job-count" class="job-count"></p>
+        <p id="no-results" class="no-results" hidden>No jobs found. Try a different keyword.</p>
         <!-- Page title -->
         <h1 class="page-title">IT Job Opportunities</h1>
         <p class="page-intro">
